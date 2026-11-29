@@ -3602,7 +3602,7 @@ body.mode-site :is(button, a[href], [tabindex]):focus-visible{ outline:2px solid
     }
     body.mode-site #ch-gallery .gal figcaption b{ display:inline !important; color:rgba(255,255,255,.66); }
     /* 模型还没到就进工作台时，别只剩一块空场 */
-    body.mode-work.model-pending::after{
+    body.mode-work.rail-off.model-pending::after{   /* 左栏展开时不需要这句话 */
       content:'模型还在下载 · 先转转场景'; position:fixed; left:50%; top:42%;
       right:auto; bottom:auto; width:max-content; height:auto;   /* body::after 另有 inset:0 的旧规则，必须显式改回 */
       transform:translate(-50%,-50%); z-index:65; padding:9px 14px; border-radius:9px;
@@ -14735,7 +14735,7 @@ renderGallery();
     }
     function tick(){
       tries++;
-      if (mark() || tries > 12){ if (mo) mo.disconnect(); return; }
+      if (mark() || tries > 40){ if (mo) mo.disconnect(); return; }   /* 徽标可能几秒后才注入，窗口拉到 20s */
       setTimeout(tick, 500);
     }
     if (mark()) return;
