@@ -10055,7 +10055,8 @@ function demoInit(){
   DEMO.cap = document.getElementById('cap');
   DEMO.btn = document.getElementById('demo-btn');
   const bar = document.getElementById('demoBar');
-  if (DEMO.btn) DEMO.btn.addEventListener('click', () => demoStart());
+  /* 同一个按钮要在「演示 / 停止」之间切换；之前无条件调 demoStart，而 demoStart 里又 if (DEMO.on) return，所以停止键按了没反应 */
+  if (DEMO.btn) DEMO.btn.addEventListener('click', () => (DEMO.on ? demoStop() : demoStart()));
   if (DEMO.cap) DEMO.cap.classList.remove('on');
   if (bar) bar.classList.remove('on');
 }
