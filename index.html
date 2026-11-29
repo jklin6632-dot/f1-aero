@@ -3599,6 +3599,14 @@ body.mode-site :is(button, a[href], [tabindex]):focus-visible{ outline:2px solid
       font:400 9px/1.5 var(--mono); letter-spacing:.02em; color:rgba(255,255,255,.44);
     }
     body.mode-site #ch-gallery .gal figcaption b{ display:inline !important; color:rgba(255,255,255,.66); }
+    /* 模型还没到就进工作台时，别只剩一块空场 */
+    body.mode-work.model-pending::after{
+      content:'模型还在下载 · 先转转场景'; position:fixed; left:50%; top:42%;
+      transform:translate(-50%,-50%); z-index:65; padding:9px 14px; border-radius:9px;
+      background:rgba(10,12,16,.74); border:1px solid rgba(255,255,255,.12);
+      font:600 11px/1.4 var(--mono); letter-spacing:.08em; color:rgba(255,255,255,.66); pointer-events:none;
+    }
+
     /* 横屏手机：压扁触控层、收紧章节内边距 */
     @media (max-height:520px) and (pointer:coarse){
       body.mode-work #pad{ transform:scale(.82); transform-origin:bottom center; }
