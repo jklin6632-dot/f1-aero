@@ -3424,6 +3424,15 @@ body.mode-site :is(button, a[href], [tabindex]):focus-visible{ outline:2px solid
 #sprog{ position:absolute; left:0; bottom:0; height:1px; width:0; pointer-events:none;
   background:linear-gradient(90deg, rgba(218,41,28,.92), rgba(218,41,28,.18));
   transition:width .5s cubic-bezier(.22,.61,.36,1); }
+
+
+  /* ==== §NL：Netlify 免费版会在右下角注入「Powered by Netlify」徽标，避开它 ==== */
+  body.nl-badge.mode-site #pager{ bottom:74px !important; }
+  body.nl-badge.mode-work #legend{ bottom:74px !important; }
+  @media (max-width:720px){
+    body.nl-badge.mode-site #pager{ bottom:66px !important; }
+    body.nl-badge.mode-work #legend{ bottom:66px !important; }
+  }
 </style>
 </head>
 <body>
@@ -14315,7 +14324,31 @@ renderGallery();
       <div class="lb-hint" data-t="lb-hint">← → 切换 · Esc 关闭</div>
       <div class="lb-idx" id="lb-idx"></div>
     </div>
-  </div>
+  </div>  <script>
+  /* §NL 若页面被 Netlify 注入徽标（iframe#nl-badge-frame 或 netlify.app 域名），
+     给 <body> 打 nl-badge，把右下角分页器 / 图例抬高一行，避免挡住上一页下一页箭头 */
+  (function nlBadge(){
+    let tries = 0, mo = null;
+    function mark(){
+      const has = !!document.getElementById('nl-badge-frame') ||
+                  document.querySelector('iframe[src*="netlify"]') ||
+                  /\.netlify\.app$/.test(location.hostname);
+      document.body.classList.toggle('nl-badge', has);
+      return has;
+    }
+    function tick(){
+      tries++;
+      if (mark() || tries > 12){ if (mo) mo.disconnect(); return; }
+      setTimeout(tick, 500);
+    }
+    if (mark()) return;
+    try {
+      mo = new MutationObserver(() => { if (mark() && mo) mo.disconnect(); });
+      mo.observe(document.documentElement, { childList: true, subtree: true });
+    } catch(e){}
+    tick();
+  })();
+  </script>
 </body>
 </html>
 
