@@ -14679,7 +14679,8 @@ renderGallery();
     };
     pad.addEventListener('pointerdown', (ev) => {
       const btn = ev.target.closest('button'); if (!btn) return;
-      btn.setPointerCapture && ev.pointerId != null && btn.setPointerCapture(ev.pointerId);
+      /* 某些环境 pointerId 非法时 setPointerCapture 会抛，抛了后面的 keydown 就发不出去 */
+      try { if (btn.setPointerCapture && ev.pointerId != null) btn.setPointerCapture(ev.pointerId); } catch (err) {}
       down(btn, ev);
     }, { passive: false });
     pad.addEventListener('pointerup', (ev) => { const b = ev.target.closest('button'); if (b) up(b); });
