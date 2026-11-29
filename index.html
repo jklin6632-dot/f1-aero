@@ -3426,6 +3426,228 @@ body.mode-site :is(button, a[href], [tabindex]):focus-visible{ outline:2px solid
   transition:width .5s cubic-bezier(.22,.61,.36,1); }
 
 
+  /* ==== §MOBILE：手机竖屏（宽度 ≤ 820）独立布局层 ==== */
+  @media (max-width:820px){
+    /* 顶栏压缩：只留品牌、语言、进工作台 */
+    body.mode-site #hud{ padding:10px 14px !important; gap:8px; }
+    body.mode-site #hud .brand{ font-size:15px !important; letter-spacing:.02em; }
+    body.mode-site #hud .brand i, body.mode-site #hud .brand span{ display:none !important; }
+    body.mode-site #sbar{ gap:8px !important; padding:0 !important; }
+    body.mode-site #sbar nav{ display:none !important; }
+    body.mode-site #sbar .lang button{ font-size:10px; padding:6px 8px; }
+    body.mode-site #to-work{ font-size:11.5px !important; padding:8px 12px !important; }
+
+    /* 章节：单列、可纵向滚动 */
+    body.mode-site .ch{
+      display:block !important;
+      padding:72px 16px 104px !important;
+      overflow-y:auto !important;
+      -webkit-overflow-scrolling:touch;
+      overscroll-behavior:contain;
+    }
+    body.mode-site .ch-in{
+      width:100% !important; max-width:none !important; margin:0 !important;
+      padding:18px 16px 20px !important;
+      border-radius:16px;
+      background:linear-gradient(180deg, rgba(9,11,15,.78), rgba(9,11,15,.62)) !important;
+      -webkit-backdrop-filter:blur(12px) saturate(1.05);
+      backdrop-filter:blur(12px) saturate(1.05);
+      border:1px solid rgba(255,255,255,.07);
+      box-shadow:0 18px 44px -22px rgba(0,0,0,.6);
+    }
+    body.mode-site .ch p{ font-size:13.5px !important; line-height:1.74 !important; max-width:none !important; }
+    body.mode-site .ch h2{ font-size:clamp(23px,6.6vw,30px) !important; line-height:1.14 !important; letter-spacing:-.02em !important; }
+    body.mode-site #ch-hero h1{ font-size:clamp(52px,17vw,78px) !important; line-height:.9 !important; letter-spacing:-.05em !important; }
+    body.mode-site #ch-hero .ch-in{ background:linear-gradient(180deg, rgba(9,11,15,.72), rgba(9,11,15,.5)) !important; }
+    body.mode-site .ch .eyebrow, body.mode-site .ch .kicker{ font-size:9px !important; }
+
+    /* 章节卡片底：V19 把 #ch-* 的 .ch-in 背景清成 none，这里用同级特异度 + 更晚顺序拿回来 */
+    body.mode-site :is(#ch-hero,#ch-spec,#ch-aero,#ch-hot,#ch-season,#ch-drivers,#ch-history,#ch-cta) .ch-in{
+      background:linear-gradient(180deg, rgba(9,11,15,.90), rgba(9,11,15,.84)) !important;
+      -webkit-backdrop-filter:blur(14px) saturate(1.05); backdrop-filter:blur(14px) saturate(1.05);
+      border-radius:16px; padding:18px 16px 20px !important;
+    }
+
+    /* 工作台手机化：左栏变抽屉、拆解/信息面板变底部抽屉、读数表让位 */
+    @media (max-width:820px), (pointer:coarse){
+      body.mode-work #views{ width:min(86vw,330px) !important; transform:translateX(-100%); transition:transform .34s cubic-bezier(.22,.61,.36,1); }
+      body.mode-work:not(.rail-off) #views{ transform:translateX(0); box-shadow:0 0 90px rgba(0,0,0,.72); }
+      body.mode-work #rail-o{ display:flex !important; }
+      /* 抽屉展开时收起 ☰，并把栏内内容变成可滚（底部留出触控层高度） */
+      body.mode-work:not(.rail-off) #rail-o{ display:none !important; }
+      body.mode-work #views{ overflow-y:auto !important; padding-bottom:176px !important; }
+      body.mode-work #views::-webkit-scrollbar{ width:0; }
+      /* 抽屉展开时右侧图例会被挤成一条，先收起来 */
+      body.mode-work:not(.rail-off) #legend{ display:none !important; }
+      body.mode-work #hud{ display:none !important; }
+      /* 手机上内容是纵向滚动，顶栏必须自己压住下方内容 */
+      body.mode-site #sbar, body.mode-site.tone-dark #sbar{ background:linear-gradient(180deg, rgba(8,10,14,.96), rgba(8,10,14,.86)) !important;
+        -webkit-backdrop-filter:blur(14px) !important; backdrop-filter:blur(14px) !important;
+        border-bottom:1px solid rgba(255,255,255,.08) !important; }
+      body.mode-site .ch{ padding-top:76px !important; }
+      body.mode-site .ch::-webkit-scrollbar{ width:0; height:0; }
+      body.mode-work #specs{ display:none !important; }
+      body.mode-work #sw, body.mode-work #decal, body.mode-work #card, body.mode-work #solve{
+        left:0 !important; right:0 !important; top:auto !important; width:100% !important;
+        border-radius:16px 16px 0 0 !important; overflow-y:auto !important;
+        max-height:46vh !important; bottom:188px !important;
+      }
+      body.mode-work #card{ max-height:42vh !important; }
+      body.mode-work #solve.open{ max-height:40vh !important; }
+      body.mode-work #legend{ bottom:196px !important; right:12px !important; left:auto !important; min-width:0 !important; }
+      body.mode-work #toast{ bottom:196px !important; }
+      body.mode-work #srcnote{ display:none !important; }
+    }
+
+    /* 手机触控层：把 W/S/A/D、F、Q、Z、E、V、1-4 映射成屏幕按钮 */
+    body.mode-work #pad{ position:fixed; left:0; right:0; bottom:0; z-index:70; display:none;
+      justify-content:space-between; align-items:flex-end; gap:10px; padding:10px 12px 14px;
+      pointer-events:none; background:linear-gradient(180deg, rgba(6,8,12,0), rgba(6,8,12,.82) 46%); }
+    body.mode-work #pad .grp{ display:grid; gap:8px; pointer-events:auto; }
+    body.mode-work #pad .pad-kmh{ position:absolute; left:50%; transform:translateX(-50%); bottom:100%;
+      margin-bottom:10px; padding:4px 10px; border-radius:999px; background:rgba(10,13,18,.72);
+      border:1px solid rgba(255,255,255,.10); pointer-events:none;
+      font:600 18px/1 'Archivo', var(--display); color:#e9eef5; letter-spacing:-.02em; }
+    body.mode-work #pad .pad-kmh i{ font:500 9px/1 var(--mono); letter-spacing:.14em; color:rgba(255,255,255,.45); margin-left:3px; }
+    body.mode-work #pad .pad-left{ grid-template-columns:repeat(2, 58px); grid-auto-rows:58px; }
+    body.mode-work #pad .pad-right{ grid-template-columns:repeat(3, minmax(64px, 1fr)); grid-auto-rows:42px; }
+    body.mode-work #pad button{ width:100%; height:100%; }
+    body.mode-work #pad button{
+      -webkit-appearance:none; appearance:none; margin:0; cursor:pointer; touch-action:none;
+      width:56px; height:56px; border-radius:14px; border:1px solid rgba(255,255,255,.16);
+      background:rgba(20,24,31,.72); color:#e9eef5; font:600 13px/1 var(--mono);
+      display:flex; align-items:center; justify-content:center; -webkit-user-select:none; user-select:none;
+      transition:transform .09s ease, background .09s ease, border-color .09s ease; }
+    body.mode-work #pad button:active, body.mode-work #pad button.on{
+      transform:scale(.94); background:rgba(225,6,0,.32); border-color:rgba(225,6,0,.66); color:#fff; }
+    body.mode-work #pad button.wide{ width:auto; min-width:64px; height:44px; border-radius:12px; font-size:11.5px; }
+    body.mode-work #pad .row{ display:flex; gap:8px; }
+    body.mode-work #pad .lbl{ display:block; font:500 9px/1 var(--mono); letter-spacing:.14em; color:rgba(255,255,255,.45); text-align:center; margin-bottom:6px; }
+    @media (max-width:820px), (pointer:coarse){
+      body.mode-work #pad{ display:flex; }
+      body.mode-work #keys{ display:none !important; }
+      /* 图例/读数别被触控层压住 */
+      body.mode-work #legend{ bottom:150px !important; }
+      body.mode-work #solve.open{ bottom:150px !important; }
+      body.mode-work #toast{ bottom:150px !important; }
+    }
+
+    /* 手机上没有精确的悬停/点击余量，六颗圆点会压在文字上：改用上面的芯片条操作 */
+    @media (max-width:820px){
+      body.mode-site #hot{ display:none !important; }
+      body.mode-site .only-desk{ display:none !important; }
+    }
+
+    /* 短章垂直居中（margin:auto 在溢出时自动塌成 0，不会切掉顶部） */
+    /* 队史：照片窗从绝对定位改成文档流，否则 420px 会压在 40vw 的文字栏上 */
+    body.mode-site #ch-history .ch-in{ width:100% !important; }
+    body.mode-site #hphoto{ position:static !important; width:100% !important; margin:16px 0 0 !important; right:auto !important; bottom:auto !important; }
+    body.mode-site .hp-frame{ width:100% !important; height:auto !important; aspect-ratio:4 / 3; }
+    body.mode-site .tl .row{ grid-template-columns:72px 1fr !important; gap:12px !important; padding:11px 0 !important; }
+    body.mode-site .tl .tx{ font-size:12.5px !important; line-height:1.62 !important; }
+
+    /* 画廊：不留内层滚动，标题与元信息改成竖排 */
+    body.mode-site #ch-gallery .gal-wrap{ max-height:none !important; overflow:visible !important; }
+    body.mode-site #ch-gallery .gal-head{ flex-direction:column !important; align-items:flex-start !important; gap:6px !important; }
+    body.mode-site #ch-gallery .gal-meta{ padding-bottom:0 !important; white-space:normal !important; }
+
+    /* 画廊：手机上不要内层滚动，交给整章滚 */
+    body.mode-site #ch-gallery .ch-in{ max-height:none !important; overflow:visible !important; height:auto !important; }
+    body.mode-site #ch-gallery .gal{ max-height:none !important; overflow:visible !important; }
+    body.mode-site #site .ch.right .ch-in, body.mode-site #site .ch.center .ch-in{ text-align:left !important; }
+    /* 赛季「查看」收成文字链，不再占一整列 */
+    body.mode-site #ch-season .win .go{ border:0 !important; background:none !important; padding:2px 0 !important;
+      font-size:10px !important; letter-spacing:.08em !important; }
+    body.mode-site #ch-season .win{ padding:9px 0 !important; }
+
+    /* 卡片右上角的「01 — 09」章节序号是桌面装饰，手机上会压在正文里 */
+    body.mode-site #site .ch .ch-in::after{ display:none !important; }
+    /* 手机上一行放不下就缩一点，避免标题被拆成三行 */
+    body.mode-site #site .ch .ch-in h2{ font-size:clamp(24px,7.2vw,32px) !important; line-height:1.2 !important; text-wrap:balance; }
+    body.mode-site #site .ch .ch-in h1{ font-size:clamp(54px,17vw,74px) !important; line-height:1.02 !important; }
+
+    /* safe center：装得下就居中，装不下就从顶部开始排（否则与 #site .ch 的居中对冲会把顶部切掉） */
+    body.mode-site #site .ch{ display:flex !important; flex-direction:column !important;
+      justify-content:safe center !important; align-items:center !important; }
+    body.mode-site #site .ch .ch-in{ margin-top:0 !important; margin-bottom:0 !important; }
+
+    /* 车手页积分/胜场数字：桌面规则在 min-width:901 里，手机要单独给回白 */
+    body.mode-site #ch-drivers .drv .st b,
+    body.mode-site #ch-drivers .drv .st b .odom,
+    body.mode-site #ch-drivers .drv .st b span{
+      color:#f4f4f5 !important; font:600 22px/1 'Archivo', var(--display) !important;
+      letter-spacing:-.01em !important; text-transform:none !important;
+    }
+
+    /* 分页器只留圆点 + 箭头，隐藏「01 / 09」计数 */
+    body.mode-site #pg-count{ display:none !important; }
+
+    /* 赛季「查看」按钮收窄，给站名让位 */
+    body.mode-site #ch-season .win .go, body.mode-site #wins .win button{
+      padding:4px 8px !important; font-size:9.5px !important;
+    }
+
+    /* 各章卡片宽度：压掉 V19 里带 id 的 48vw/38vw 规则 */
+    body.mode-site #ch-hero .ch-in,
+    body.mode-site #ch-hot .ch-in,
+    body.mode-site #ch-season .ch-in,
+    body.mode-site .ch.center .ch-in,
+    body.mode-site .ch.right .ch-in{ width:100% !important; max-width:none !important; margin-left:0 !important; }
+
+    /* 顶栏：品牌只留 SF-25，右侧按钮不换行 */
+    body.mode-site .sb-brand{ white-space:nowrap; }
+    body.mode-site .sb-brand b{ font-size:15px !important; }
+    body.mode-site .sb-brand span{ display:none !important; }
+    body.mode-site .sb-right{ gap:6px !important; }
+    body.mode-site #to-work{ white-space:nowrap !important; }
+    body.mode-site .lang button{ white-space:nowrap !important; }
+
+    /* 首屏 KPI：三格不挤压 */
+    body.mode-site .kpi{ grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:6px !important; }
+    body.mode-site .kpi b{ font-size:clamp(26px,8.4vw,34px) !important; }
+    body.mode-site .kpi span{ font-size:9.5px !important; line-height:1.3 !important; white-space:nowrap !important; letter-spacing:0 !important; }
+    body.mode-site .kpi em{ display:none !important; }
+    body.mode-site .kpi{ border-top:1px solid rgba(255,255,255,.12); padding-top:12px; }
+    body.mode-site #ch-hero .hpks{ flex-direction:column !important; gap:10px !important; margin-top:22px !important; }
+    body.mode-site #ch-hero .hpks button{ width:100% !important; }
+    body.mode-site #ch-hero .hint{ margin-top:12px !important; font-size:10px !important; }
+
+    /* 参数表 / 对比行 / 赛季 / 车手 / 队史：窄屏改单列 */
+    body.mode-site .specs2{ grid-template-columns:1fr !important; }
+    body.mode-site #ch-season .wins{ grid-template-columns:1fr !important; }
+    body.mode-site #ch-season .win b{ white-space:normal !important; }
+    body.mode-site #ch-drivers .drv{ grid-template-columns:1fr !important; gap:22px !important; }
+    body.mode-site #ch-drivers .h2h{ grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+    body.mode-site #ch-history .tl, body.mode-site #tl-hist{ display:block !important; }
+
+    /* 分页器：居中贴底，拇指够得到 */
+    body.mode-site #pager{
+      left:50% !important; right:auto !important; transform:translateX(-50%) !important;
+      bottom:12px !important; gap:10px !important; padding:7px 10px !important;
+    }
+    body.mode-site #pager button{ width:30px !important; height:30px !important; }
+    body.nl-badge.mode-site #pager{ bottom:78px !important; }
+
+    /* 弹层：手机全屏抽屉 */
+    body.mode-site #racebox .rb-card,
+    body.mode-site #techbox .tb-card,
+    body.mode-site #drvbox .db-card{
+      width:100% !important; max-width:none !important;
+      grid-template-columns:1fr !important;
+      max-height:88dvh !important;
+    }
+    body.mode-site #racebox .rb-ph{ min-height:38dvh; }
+    body.mode-site #ch-hot .ch-in{ width:100% !important; padding:16px 14px !important; }
+    body.mode-site #ch-gallery .gal{ height:auto !important; max-height:none !important; }
+  }
+
+  /* 极窄（≤380）再收一档 */
+  @media (max-width:380px){
+    body.mode-site .ch{ padding:68px 12px 100px !important; }
+    body.mode-site .ch-in{ padding:15px 13px 17px !important; }
+    body.mode-site #ch-hero h1{ font-size:46px !important; }
+  }
+
   /* ==== §NL：Netlify 免费版会在右下角注入「Powered by Netlify」徽标，避开它 ==== */
   body.nl-badge.mode-site #pager{ bottom:74px !important; }
   body.nl-badge.mode-work #legend{ bottom:74px !important; }
@@ -3533,7 +3755,7 @@ body.mode-site :is(button, a[href], [tabindex]):focus-visible{ outline:2px solid
       <div class="ch-in">
         <div class="eyebrow" data-t="hot-k">Anatomy</div>
         <h2 data-t="hot-h">六处关键结构</h2>
-        <p data-t="hot-p">六处结构决定了这台车怎么引导空气。按顺序看，或者直接点车身上的红点。</p>
+        <p data-t="hot-p">六处结构决定了这台车怎么引导空气。按顺序看<span class="only-desk">，或者直接点车身上的红点</span>。</p>
         <ol class="steps" id="hot-steps"></ol>
         <div class="step-nav">
           <button id="st-prev" type="button" aria-label="上一个">‹</button><span id="st-cnt">1 / 7</span><button id="st-next" type="button" aria-label="下一个">›</button>
@@ -7773,6 +7995,14 @@ function initScene(){
   const camera = new THREE.PerspectiveCamera(35, innerWidth/innerHeight, 0.1, 120);
   camera.position.fromArray(HOME_CAM.pos);
   APP.camera = camera;
+  /* §MOBILE 竖屏用更广的 FOV，让整车在窄画幅里装得下；桌面维持 35 */
+  const fitFov = () => {
+    const portrait = innerWidth / Math.max(1, innerHeight) < 1;
+    const want = portrait ? 58 : 35;
+    if (Math.abs(camera.fov - want) > 0.01){ camera.fov = want; camera.updateProjectionMatrix(); }
+  };
+  fitFov();
+  addEventListener('resize', fitFov, { passive: true });
 
   APP.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   APP.pointer = new THREE.Vector2(0.5, 0.5);
@@ -13565,7 +13795,10 @@ function hotStep(k, move){
   if (ct) ct.textContent = k + ' / ' + (n - 1);
   const en = r26en();
   if (nm) nm.textContent = k > 0 ? hotName(SITE.hotIds[k - 1]) : (en ? 'Six structures' : '六处关键结构');
-  if (fn) fn.textContent = k > 0 ? PART_META[SITE.hotIds[k - 1]].fn : (en ? 'Pick a part and the camera moves to it. Use next, tap a red dot, or press Esc to come back here.' : '选一个部件，镜头会移过去。点「下一个」，或直接点车身上的红点；按 Esc 回到这里。');
+  const small = window.matchMedia('(max-width:820px)').matches;
+  if (fn) fn.textContent = k > 0 ? PART_META[SITE.hotIds[k - 1]].fn : (en
+    ? (small ? 'Pick a part above and the camera moves to it. Esc returns here.' : 'Pick a part and the camera moves to it. Use next, tap a red dot, or press Esc to come back here.')
+    : (small ? '点上面的名字，镜头就会移过去；再点「总览」回到这里。' : '选一个部件，镜头会移过去。点「下一个」，或直接点车身上的红点；按 Esc 回到这里。'));
   const pv = document.getElementById('st-prev'), nx = document.getElementById('st-next');
   if (pv) pv.disabled = k <= 0;
   if (nx) nx.disabled = k >= n - 1;
@@ -13775,7 +14008,7 @@ function applyChapter(i, force){
     b.classList.toggle('on', k === i);
     if (k === i) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   });
-  document.querySelectorAll('#site .ch').forEach((el, k) => el.classList.toggle('on', k === i));
+  document.querySelectorAll('#site .ch').forEach((el, k) => { el.classList.toggle('on', k === i); el.scrollTop = 0; });
   const dg = document.getElementById('dots');
   if (dg) [].forEach.call(dg.children, (el, k) => el.classList.toggle('on', k === i));
   const pg = document.getElementById('pager'), pc = document.getElementById('pg-count');
@@ -14230,6 +14463,16 @@ function initSite(){
     });
   });
   let lastNav = 0;
+  (function dragGuard(){
+    let p = null;
+    document.addEventListener('pointerdown', (e) => { p = { x: e.clientX, y: e.clientY }; }, { passive: true });
+    document.addEventListener('pointermove', (e) => {
+      if (!p) return;
+      if (Math.hypot(e.clientX - p.x, e.clientY - p.y) > 14){ window.__lastDrag = performance.now(); p = null; }
+    }, { passive: true });
+    document.addEventListener('pointerup', () => { p = null; }, { passive: true });
+    document.addEventListener('pointercancel', () => { p = null; }, { passive: true });
+  })();
   const INTERACTIVE = 'button,a,input,label,select,textarea,#pager,#snav,.lang,#hot,#hot-tip,#to-work,#cta-work,#to-site,#gate,#card,#sw,#decal,#solve,.gbox,#guide,#wins,#racebox,#drvbox,#techbox,#ch-gallery .gal,#lbox,#toc,#about,#ch-hero .hpks';
   document.addEventListener('click', (e) => {
     if (!SITE.on) return;
@@ -14238,6 +14481,8 @@ function initSite(){
     if (document.body.classList.contains('ui-hidden')) return;
     if (e.target.closest && e.target.closest(INTERACTIVE)) return;
     if (document.body.classList.contains('hot-on')) { const tp = document.getElementById('hot-tip'); if (tp && tp.classList.contains('show')) return; }
+    /* §MOBILE 手指在章节里滑动时不触发「点按翻页」 */
+    if (performance.now() - (window.__lastDrag || 0) < 520) return;
     const now = performance.now();
     if (now - lastNav < 650) return;   /* 连点当成双击，忽略 */
     lastNav = now;
@@ -14325,8 +14570,60 @@ renderGallery();
       <div class="lb-idx" id="lb-idx"></div>
     </div>
   </div>  <script>
-  /* §NL 若页面被 Netlify 注入徽标（iframe#nl-badge-frame 或 netlify.app 域名），
-     给 <body> 打 nl-badge，把右下角分页器 / 图例抬高一行，避免挡住上一页下一页箭头 */
+  /* ===== §MOBILE-PAD 触控层：屏幕按钮 → 合成键盘事件 ===== */
+  (function mobiPad(){
+    if (document.getElementById('pad')) return;
+    const K = (k, type, code) => window.dispatchEvent(new KeyboardEvent(type, { key: k, code: code || '', bubbles: true }));
+    const pad = document.createElement('div'); pad.id = 'pad';
+    pad.innerHTML =
+      '<div class="pad-kmh"><b id="pad-kmh-v">0</b><i>km/h</i></div>' +
+      '<div class="grp pad-left">' +
+        '<button data-k="a" data-hold="1" aria-label="左转">◀</button>' +
+        '<button data-k="d" data-hold="1" aria-label="右转">▶</button>' +
+        '<button data-k="w" data-hold="1" aria-label="油门">▲</button>' +
+        '<button data-k="s" data-hold="1" aria-label="刹车">▼</button>' +
+      '</div>' +
+      '<div class="grp pad-right">' +
+        '<button data-k="f" class="wide" aria-label="DRS">DRS</button>' +
+        '<button data-k="q" class="wide" aria-label="方向盘">方向盘</button>' +
+        '<button data-k="z" class="wide" aria-label="动力单元">动力单元</button>' +
+        '<button data-k="e" class="wide" aria-label="驾驶舱">驾驶舱</button>' +
+        '<button data-k="v" class="wide" aria-label="演示">演示</button>' +
+        '<button data-k="r" class="wide" aria-label="复位">复位</button>' +
+      '</div>';
+    document.body.appendChild(pad);
+
+    const down = (btn, ev) => {
+      ev.preventDefault();
+      const k = btn.dataset.k;
+      btn.classList.add('on');
+      if (k) K(k, 'keydown');
+      if (k && btn.dataset.hold) btn.dataset.held = '1';
+    };
+    const up = (btn) => {
+      const k = btn.dataset.k;
+      btn.classList.remove('on');
+      if (k && btn.dataset.held) { K(k, 'keyup'); delete btn.dataset.held; }
+    };
+    pad.addEventListener('pointerdown', (ev) => {
+      const btn = ev.target.closest('button'); if (!btn) return;
+      btn.setPointerCapture && ev.pointerId != null && btn.setPointerCapture(ev.pointerId);
+      down(btn, ev);
+    }, { passive: false });
+    pad.addEventListener('pointerup', (ev) => { const b = ev.target.closest('button'); if (b) up(b); });
+    pad.addEventListener('pointercancel', (ev) => { const b = ev.target.closest('button'); if (b) up(b); });
+    pad.addEventListener('pointerleave', (ev) => { const b = ev.target.closest('button'); if (b) up(b); }, true);
+    window.addEventListener('blur', () => pad.querySelectorAll('button.held,button.on').forEach(up));
+    const pv = pad.querySelector('#pad-kmh-v'), src = document.getElementById('drive-hud');
+    setInterval(() => {
+      if (!pv || !src) return;
+      const m = (src.textContent || '').match(/[0-9]+(?:\.[0-9]+)?/);
+      const n = m ? m[0] : '0';
+      if (pv.textContent !== n) pv.textContent = n;
+    }, 250);
+  })();
+
+  /* ===== §NL 徽标让位（Netlify 注入的 Powered by Netlify 会盖住右下角） ===== */
   (function nlBadge(){
     let tries = 0, mo = null;
     function mark(){
