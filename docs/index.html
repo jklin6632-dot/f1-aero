@@ -14150,6 +14150,8 @@ function toSite(){
 
 function toSiteNow(){
   SITE.on = true;
+  if (window.__setGuide) window.__setGuide(false);   /* 指南是工作台的东西，回官网时收起来 */
+
   if (APP.setToneMode) APP.setToneMode('site');     /* 官网：恢复白棚/暗章两套 */
   resetWorkState();                 /* 先把工作台的状态收干净，再切回官网 */
   document.body.classList.add('mode-site');
