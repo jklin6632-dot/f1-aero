@@ -3546,6 +3546,16 @@ body.mode-site :is(button, a[href], [tabindex]):focus-visible{ outline:2px solid
     body.mode-site .tl .row{ grid-template-columns:72px 1fr !important; gap:12px !important; padding:11px 0 !important; }
     body.mode-site .tl .tx{ font-size:12.5px !important; line-height:1.62 !important; }
 
+    /* 顶栏语言按钮在深色顶栏上要反色；加载药丸别压住分页器 */
+    body.mode-site #sbar button.on{ color:#fff !important; background:rgba(255,255,255,.16) !important; }
+    body.mode-site #stale{ bottom:86px !important; }
+    /* 弹层内部仍是桌面两栏，手机上改成单栏 */
+    body.mode-site .rb-card{ grid-template-columns:1fr !important; max-height:86vh !important; }
+    body.mode-site .rb-ph{ max-height:38vh; }
+    body.mode-site #techbox{ grid-template-columns:1fr !important; }
+    body.mode-site .tb-side{ border-right:0 !important; border-bottom:1px solid rgba(255,255,255,.10) !important; }
+    body.mode-site .drv-card{ grid-template-columns:1fr !important; }
+
     /* 画廊：不留内层滚动，标题与元信息改成竖排 */
     body.mode-site #ch-gallery .gal-wrap{ max-height:none !important; overflow:visible !important; }
     body.mode-site #ch-gallery .gal-head{ flex-direction:column !important; align-items:flex-start !important; gap:6px !important; }
