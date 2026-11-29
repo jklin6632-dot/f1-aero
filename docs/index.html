@@ -3384,6 +3384,46 @@ body.ui-hidden::after{ opacity:0; }
   /* 官网的元素不该出现在工作台：部件热区层与它的名字气泡 */
   body.mode-work #hot,
   body.mode-work #hot-tip{ display:none !important; }
+/* §BATCH1 首屏双入口 / 气动数值说明 / 启动失败兜底 */
+body.mode-site #ch-hero .hpks{ display:flex; gap:12px; margin:34px 0 0; flex-wrap:wrap; }
+body.mode-site #ch-hero .hpk{ display:flex; flex-direction:column; gap:5px; align-items:flex-start;
+  padding:13px 20px 14px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.14);
+  border-radius:3px; color:inherit; cursor:pointer; text-align:left;
+  transition:background .18s ease, border-color .18s ease, transform .18s ease; }
+body.mode-site #ch-hero .hpk b{ font:600 15px/1.2 var(--sans); letter-spacing:.01em; color:#fff; }
+body.mode-site #ch-hero .hpk i{ font:400 10px/1.4 var(--mono); letter-spacing:.08em; color:rgba(255,255,255,.5); font-style:normal; }
+body.mode-site #ch-hero .hpk:hover{ background:rgba(255,255,255,.09); border-color:rgba(255,255,255,.30); transform:translateY(-1px); }
+body.mode-site #ch-hero .hpk.go{ background:rgba(218,41,28,.14); border-color:rgba(218,41,28,.55); }
+body.mode-site #ch-hero .hpk.go b{ color:#fff; }
+body.mode-site #ch-hero .hpk.go:hover{ background:rgba(218,41,28,.24); border-color:rgba(218,41,28,.8); }
+body.mode-site #ch-hero .hint{ margin-top:18px; }
+
+body.mode-work .spec-note{ margin:10px 0 0; padding-top:9px; border-top:1px solid rgba(255,255,255,.08);
+  font:400 9.5px/1.6 var(--mono); letter-spacing:.04em; color:rgba(255,255,255,.34); }
+
+#gate.fail .gbar, #gate.fail .grow{ display:none; }
+#gate.fail .gfix{ display:block; margin-top:18px; max-width:420px; }
+#gate.fail .gfix p{ margin:0 0 6px; font:400 13px/1.7 var(--sans); color:rgba(255,255,255,.72); }
+#gate.fail .gfix p.en{ font:400 11px/1.6 var(--mono); color:rgba(255,255,255,.4); letter-spacing:.02em; }
+#gate.fail .gfix .gbts{ display:flex; gap:10px; margin-top:14px; }
+#gate.fail .gfix button{ padding:9px 16px; border:1px solid rgba(255,255,255,.22); border-radius:3px;
+  background:rgba(255,255,255,.05); color:#fff; font:500 12px/1 var(--sans); cursor:pointer; }
+#gate.fail .gfix button:hover{ background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.36); }
+/* §BATCH2 装载进度药丸 / 顶栏章节进度 */
+#stale{ position:fixed; left:50%; bottom:22px; z-index:68; transform:translateX(-50%) translateY(8px);
+  padding:8px 15px; border-radius:999px; background:rgba(10,13,18,.86); border:1px solid rgba(255,255,255,.16);
+  color:rgba(255,255,255,.74); font:500 10.5px/1 var(--mono); letter-spacing:.05em; opacity:0;
+  transition:opacity .25s ease, transform .25s ease; pointer-events:none; white-space:nowrap; }
+#stale.on{ opacity:1; transform:translateX(-50%) translateY(0); }
+body.mode-work #stale{ display:none; }
+
+body.mode-site #snav button{ position:relative; }
+body.mode-site #snav button.on::after{ content:''; position:absolute; left:1px; right:1px; bottom:-10px; height:2px;
+  background:var(--accent); border-radius:1px; }
+body.mode-site :is(button, a[href], [tabindex]):focus-visible{ outline:2px solid rgba(225,6,0,.85); outline-offset:3px; }
+#sprog{ position:absolute; left:0; bottom:0; height:1px; width:0; pointer-events:none;
+  background:linear-gradient(90deg, rgba(218,41,28,.92), rgba(218,41,28,.18));
+  transition:width .5s cubic-bezier(.22,.61,.36,1); }
 </style>
 </head>
 <body>
@@ -3423,6 +3463,7 @@ body.ui-hidden::after{ opacity:0; }
         </div>
         <button id="to-work" data-t="towork">进入工作台</button>
       </div>
+      <i id="sprog" aria-hidden="true"></i>
     </header>
 
     <section class="ch" id="ch-hero">
@@ -3434,6 +3475,14 @@ body.ui-hidden::after{ opacity:0; }
           <div class="kpi"><b><span class="odom" data-n="398">398</span><i>PTS</i></b><span data-t="k1">车队积分</span></div>
           <div class="kpi"><b><span class="odom" data-n="1">1</span><i>POLES</i></b><span data-t="k2">杆位</span></div>
           <div class="kpi"><b><span class="odom" data-n="7">7</span><i>PODIUMS</i></b><span data-t="k3">登上领奖台</span></div>
+        </div>
+        <div class="hpks">
+          <button class="hpk" type="button" data-hero="read">
+            <b data-t="hp-a">先看图鉴</b><i data-t="hp-a2">技术 · 气动 · 部件 · 赛季 · 队史</i>
+          </button>
+          <button class="hpk go" type="button" data-hero="work">
+            <b data-t="hp-b">直接进工作台</b><i data-t="hp-b2">开车 · 开 DRS · 拆方向盘</i>
+          </button>
         </div>
         <div class="hint" data-t="scroll">点击任意处继续 →</div>
       </div>
@@ -3598,7 +3647,7 @@ body.ui-hidden::after{ opacity:0; }
           <div class="row ms"><div class="yr">1951</div><div class="tx" data-t="h51">首个分站冠军：González 在银石夺冠。</div></div>
           <div class="row ms"><div class="yr">1952–53</div><div class="tx" data-t="h52">Ascari 连续两年拿下车手总冠军。</div></div>
           <div class="row ms"><div class="yr">1956</div><div class="tx" data-t="h53">Fangio 加盟，驾驶 Lancia-Ferrari D50 夺冠。</div></div>
-          <div class="row" data-hy="h1961"><div class="yr">1961</div><div class="tx" data-t="h2">156 “Sharknose” 拿下队史首个车手总冠军，V6 时代开启。</div></div>
+          <div class="row" data-hy="h1961"><div class="yr">1961</div><div class="tx" data-t="h2">Phil Hill 驾驶 156 “Sharknose” 拿下车手总冠军，法拉利首夺车队总冠军，V6 时代开启。</div></div>
           <div class="row ms"><div class="yr">1964</div><div class="tx" data-t="h54">Surtees 夺冠，车队同年包揽双冠。</div></div>
           <div class="row ms"><div class="yr">1975–77</div><div class="tx" data-t="h55">Lauda 两度夺冠，车队三连冠。</div></div>
           <div class="row" data-hy="h1979"><div class="yr">1979</div><div class="tx" data-t="h3">312 T4 包揽车手与车队双冠，Flat-12 的最后一个辉煌。</div></div>
@@ -3706,6 +3755,7 @@ body.ui-hidden::after{ opacity:0; }
         </svg>
         <span>下压力–速度</span>
       </div>
+      <p class="spec-note" data-t="spec-note">气动数值由浏览器内 VLM 涡格法实时估算，非风洞或官方数据；车速与转向变化后按档重算。</p>
     </div>
   </header>
 
@@ -3790,13 +3840,13 @@ body.ui-hidden::after{ opacity:0; }
     <div class="lg-n">来流 69.4 m/s @250 km/h<br><span style="opacity:.62">流线为 VLM 涡模型的近似场，非 CFD 网格解</span></div>
   </div>
 
-  <div id="perf" class="panel">
+  <div id="perf" class="panel" title="画质会自动升降档以保住帧率">
     <span class="dot"></span>
-    <span>TIER <b id="p-tier">—</b></span>
-    <span><b id="p-ms">—</b> ms</span>
-    <span><b id="p-fps">—</b> fps</span>
-    <span><b id="p-calls">—</b> calls</span>
-    <span><b id="p-tri">—</b> tri</span>
+    <span>画质 <b id="p-tier">—</b></span>
+    <span>帧耗 <b id="p-ms">—</b> ms</span>
+    <span>帧率 <b id="p-fps">—</b> fps</span>
+    <span>绘制 <b id="p-calls">—</b></span>
+    <span>面数 <b id="p-tri">—</b></span>
   </div>
 
   <aside id="card" class="panel" role="dialog" aria-label="部件信息">
@@ -3814,7 +3864,7 @@ body.ui-hidden::after{ opacity:0; }
   <span id="cpit-hint">拖动转头 · 滚轮变焦 · <b>E</b> 退出</span>
 </div>
 
-  <div id="srcnote"><span>FIA 2024 技术规则 · Pirelli 公开规格</span><span>模型 SF-25 by Abu Saif · CC-BY 4.0</span><span id="buildtag">build —</span></div>
+  <div id="srcnote"><span>FIA 2025 技术规则 · Pirelli 公开规格</span><span>模型 SF-25 by Abu Saif · CC-BY 4.0</span><span id="buildtag">v1.0</span></div>
   <!-- 底部按键提示条：纯提示，不接收鼠标 -->
   <div id="keys" aria-hidden="true">
     <span><kbd>W</kbd><kbd>S</kbd>加速 · 刹车</span>
@@ -3840,7 +3890,7 @@ body.ui-hidden::after{ opacity:0; }
 
   <aside id="sw">
     <div class="dhd">
-      <span><b>方向盘 <em>STEERING WHEEL</em></b><i>Q 视图 · 总成拆解 · 面板可逐键展开 · <code id="sw-ver">QR-GHOST-3</code></i></span>
+      <span><b>方向盘 <em>STEERING WHEEL</em></b><i>Q 视图 · 总成拆解 · 面板可逐键展开</i></span>
       <button id="sw-close" title="退出（Q / Esc）">×</button>
     </div>
     <div id="sw-sum">—</div>
@@ -7615,7 +7665,7 @@ function driveHud() {
     if (lgv.textContent !== t) lgv.textContent = t;
   }
   /* 车没动就没有来流：粒子场整层隐藏（放在下面静止早退之前，否则永远执行不到） */
-  if (FLOW.mesh) FLOW.mesh.visible = DRIVE.v > 0.5 && (S.view === 'speed' || S.view === 'floor');
+  if (FLOW.mesh) FLOW.mesh.visible = flowWanted();
   const kmh = Math.round(DRIVE.v * 3.6);
   const deg = (DRIVE.steer * 180 / Math.PI);
   const yr = DRIVE.yawRate * 180 / Math.PI;
@@ -7943,17 +7993,36 @@ function initScene(){
   APP.controls = controls;
 
   /* ---- 整车（S2）：优先 GLB 原模型，失败回落几何兜底 ---- */
-  loadCarGLB(scene, siteProgress).then(() => {
-    setTimeout(() => {
-      try { aeroBoot(); buildSolids(); initFlow(APP.scene); buildDrsPivot(); } catch (e){ console.warn('[aero]', e); }
-      try { smokeBoot(); } catch (e){ console.warn('[smoke]', e); }
-      siteReady();
-    }, 80);
-  }).catch(err => {
-    console.warn('[car] GLB 加载失败，回落到几何兜底车:', err && err.message);
-    APP.modelSource = 'procedural';
-    buildCar(scene);
-  });
+  /* 模型到齐后的收尾：解算 / 流场 / 烟线 一起启动，然后再开闸。
+     失败路径以前直接 return，闸门永远停在 0% —— 现在两条路都会走 finishBoot。 */
+  const finishBoot = (viaFallback) => {
+    clearTimeout(SOFT_T);
+    document.body.classList.remove('model-pending');
+    staleChip(false);
+    try { aeroBoot(); buildSolids(); initFlow(APP.scene); buildDrsPivot(); } catch (e){ console.warn('[aero]', e); }
+    try { smokeBoot(); } catch (e){ console.warn('[smoke]', e); }
+    siteReady();
+    buildHotspots();            /* 模型就绪后再建一次热区（软开闸时车还没到） */
+    if (viaFallback) noticeModelFallback();
+  };
+  /* 9 秒还没等到模型：先放人进去看文字，右上角留一个进度提醒；模型到了再把 3D 补上 */
+  const SOFT_T = setTimeout(() => {
+    if (SITE.ready) return;
+    SITE.soft = true;
+    const g = document.getElementById('gate');
+    if (g) g.classList.add('done');
+    document.body.classList.add('model-pending');
+    if (SITE.ch < 0){ try { applyChapter(0, true); } catch (_){} }
+    staleChip(true, null);
+  }, 9000);
+
+  loadCarGLB(scene, siteProgress).then(() => { setTimeout(() => finishBoot(false), 80); })
+    .catch(err => {
+      console.warn('[car] GLB 加载失败，回落到几何兜底车:', err && err.message);
+      APP.modelSource = 'procedural';
+      try { buildCar(scene); } catch (e2){ console.warn('[car]', e2); }
+      setTimeout(() => finishBoot(true), 80);
+    });
 
   return renderer;
 }
@@ -8179,7 +8248,7 @@ function setView(v){
   if (lg) lg.classList.toggle('on', v === 'speed' || v === 'cp' || v === 'floor');
   floorGhost(v === 'floor');
   if ((v === 'speed' || v === 'floor') && !FLOW.ready && AERO.solved) initFlow(APP.scene);
-  if (FLOW.mesh) FLOW.mesh.visible = (v === 'speed' || v === 'floor');
+  if (FLOW.mesh) FLOW.mesh.visible = flowWanted();
   S.perf.particles = (v === 'speed' || v === 'floor') ? FLOW.N : 0;
   /* 说明：本项目的速度场网格 dy=0.126 m，无法分辨 30 mm 的车底通道，
      所以底板视图不再限制粒子层（那样会全部落进实体掩膜里静止），
@@ -9776,8 +9845,8 @@ function demoStop(){
   DRIVE.steerLock = sv.lock;
   if (!!sv.drs !== DRS.on) setDrs(!!sv.drs);
   if (sv.view && sv.view !== S.view) dispatch({ type:'VIEW', v:sv.view });
-  if (sv.pos) APP.camera.position.copy(sv.pos);
-  if (sv.tgt) APP.controls.target.copy(sv.tgt);
+  if (sv.pos && sv.tgt) camTween(sv.pos.clone(), sv.tgt.clone(), 520);
+  else if (sv.pos) APP.camera.position.copy(sv.pos);
   APP.controls.enabled = sv.enabled !== false;
   if (sv.min != null) APP.controls.minDistance = sv.min;
   if (sv.max != null) APP.controls.maxDistance = sv.max;
@@ -11472,8 +11541,6 @@ function main(){
   }
 }
 
-document.getElementById('buildtag').textContent =
-  'v1.0 · build ' + new Date().toISOString().slice(11, 19) + ' UTC · QR-GHOST-3 · WAKE-OFF';
 
 /* Q 键：单独看方向盘总成（其余部件幽灵化），用来检查转轴是否正确 */
 function isolateSteering(on){
@@ -12542,6 +12609,10 @@ const EN = {
   'hero-sub':'2025 season car',
   'hero-p':'Explore Ferrari’s 2025 SF-25, from its aerodynamic structures to a live flow field solved in your browser.',
   k1:'Constructors points', k2:'Poles', k3:'Podiums',
+  'hp-a':'Read the guide', 'hp-a2':'Tech · Aero · Parts · Season · History',
+  'hp-b':'Open the workspace', 'hp-b2':'Drive · DRS · Strip the wheel',
+  'spec-note':'Aero numbers are solved live in the browser with a VLM vortex-lattice model — not wind-tunnel or official data; re-solved when speed or steering changes.',
+  'boot-bad':'3D unavailable',
   'spec-k':'Technical',
   'spec-h':'SF-25, by the numbers',
   'spec-p':'The fourth car of the 2022 ground-effect era. Carbon honeycomb monocoque and halo, an eight-speed longitudinal gearbox, and pull-rod suspension at both ends. These are the core technical figures.',
@@ -12577,7 +12648,7 @@ const EN = {
   'hot-hint':'<b>Hover a red dot</b> for that part’s name, size and aero job',
   'his-k':'History', 'his-h':'From 1950 to 2025',
   h1:'Ferrari entered the first F1 World Championship as a works team — still the only team to have contested every season.',
-  h2:'The 156 “Sharknose” took the team’s first drivers’ title, opening the V6 era.',
+  h2:'Phil Hill took the drivers’ title in the 156 “Sharknose” as Ferrari won its first constructors’ crown.',
   h3:'The 312 T4 swept drivers’ and constructors’ titles — the last glory of the flat-12.',
   h4:'Schumacher and Ferrari won five consecutive titles, the most dominant run in F1 history.',
   h5:'Raikkonen took the drivers’ title in 2007; in 2008 the team won the constructors’ title again, while Hamilton took the drivers’ crown.',
@@ -12614,6 +12685,16 @@ const EN = {
   wb:'Workspace', wbh:'W·A·S·D drive · Q steering · Z power unit · ? guide', wbb:'Back to site'
 };
 
+/* 气流粒子该不该显示：隔离单件、拆方向盘、看动力单元、坐进驾驶舱时都先收起来 */
+function flowWanted(){
+  if (typeof S === 'undefined') return false;
+  if (document.body.classList.contains('cockpit')) return false;
+  if (S.isolate) return false;
+  if (typeof DECALV !== 'undefined' && DECALV.on) return false;
+  if (typeof SWV !== 'undefined' && SWV.on) return false;
+  return DRIVE.v > 0.5 && (S.view === 'speed' || S.view === 'floor');
+}
+
 function siteProgress(loaded, total){
   const fill = document.getElementById('gfill');
   if (!fill) return;
@@ -12622,6 +12703,7 @@ function siteProgress(loaded, total){
   else { SITE.spin = Math.min(92, SITE.spin + 2); pct = SITE.spin; }
   fill.style.width = pct + '%';
   const el = document.getElementById('gpct'); if (el) el.textContent = pct + '%';
+  if (SITE.soft) staleChip(true, total > 0 ? pct : null);
   const st = document.getElementById('gstate');
   if (st){
     const key = pct >= 100 ? 'gs-done' : pct > 30 ? 'gs-load' : 'gs-conn';
@@ -12630,6 +12712,30 @@ function siteProgress(loaded, total){
       : ({ 'gs-conn':'连接中', 'gs-load':'装载模型', 'gs-done':'完成' })[key];
     if (st.textContent !== txt) st.textContent = txt;
   }
+}
+
+function staleChip(on, pct){
+  let el = document.getElementById('stale');
+  if (!el){
+    el = document.createElement('div');
+    el.id = 'stale';
+    el.setAttribute('role', 'status');
+    document.body.appendChild(el);
+  }
+  if (!on){ el.classList.remove('on'); return; }
+  const en = (typeof SITE !== 'undefined' && SITE.lang === 'en');
+  const num = (pct == null) ? '' : (pct + '%');
+  el.textContent = num
+    ? (en ? 'Model still loading ' + num + ' · keep reading' : '模型仍在加载 ' + num + ' · 页面可以先看')
+    : (en ? 'Model still loading · keep reading' : '模型仍在加载 · 页面可以先看');
+  el.classList.add('on');
+}
+function noticeModelFallback(){
+  const el = document.getElementById('stale');
+  if (!el) return;
+  el.textContent = '模型没能加载，已用简化车代替（部分视图受限）';
+  el.classList.add('on');
+  setTimeout(() => el.classList.remove('on'), 7000);
 }
 
 function siteReady(){
@@ -12645,7 +12751,7 @@ function siteReady(){
     if (gate) gate.classList.add('done');
     langInk();                        /* 首帧布局已定，语言滑块量一次宽度（load 事件可能晚于闸门） */
     barShow(2000);                    /* 首屏先把导航亮 2 秒，再收 */
-    applyChapter(0, true);
+    if (SITE.ch < 0) applyChapter(0, true);
     buildHotspots();
     setTimeout(() => {                 /* 等闸门淡出完，再让首屏数字滚一遍（只此一次） */
       SITE.odomGo = true;
@@ -13383,11 +13489,14 @@ const AB_SRC = [
   ['Motorsport.com：逐站得分', 'Motorsport.com: points by round', 'https://cn.motorsport.com/f1/standings/2025/'],
   ['Scuderia Ferrari 官网：The SF-25 revealed', 'Scuderia Ferrari: The SF-25 revealed', 'https://www.ferrari.com/en-EN/formula1/articles/the-sf-25-revealed'],
   ['Wikimedia Commons：历史照片与赛场影像', 'Wikimedia Commons: archive and circuit photography', 'https://commons.wikimedia.org/'],
+  ['FIA：2025 一级方程式技术与运动规则', 'FIA: 2025 Formula 1 technical and sporting regulations', 'https://www.fia.com/regulation/category/110'],
 ];
 const AB_TECH = [
   ['流场是涡格法近似解，在浏览器里实时计算，不是 CFD，也不是预渲染动画。', 'The flow field is a vortex-lattice approximation solved live in the browser. It is not CFD, and not a pre-rendered animation.'],
   ['赛车为自制简化模型，只用来说明结构关系，不代表法拉利官方几何。', 'The car is an original simplified model used to explain structure; it does not represent official Ferrari geometry.'],
   ['气动求解与驾驶全部在本机运行，不依赖服务器。', 'Aero solving and driving run entirely on this device; nothing is sent to a server.'],
+  ['求解假设：不可压缩、车身视为刚体、轮胎按钝体处理；除烟线在 190 km/h 以下做了经验性分离衰减外，其余视图不随雷诺数变化。', 'Solving assumptions: incompressible flow, rigid bodywork, tyres as bluff bodies. Apart from an empirical separation falloff below 190 km/h in the smoke view, views do not vary with Reynolds number.'],
+  ['赛季数据为 2025 赛季最终数据，最后更新 2026 年 11 月。', 'Season figures are the final 2025 numbers, last updated November 2026.'],
 ];
 function renderAbout(){
   const en = r26en();
@@ -13656,13 +13765,18 @@ function applyChapter(i, force){
   SITE.cam.pos.fromArray(c.pos); SITE.cam.tgt.fromArray(c.tgt);
   camTween(SITE.cam.pos, SITE.cam.tgt, 900);
   applyViewShift(c.sh || 0);
-  document.querySelectorAll('#snav button').forEach((b, k) => b.classList.toggle('on', k === i));
+  document.querySelectorAll('#snav button').forEach((b, k) => {
+    b.classList.toggle('on', k === i);
+    if (k === i) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
   document.querySelectorAll('#site .ch').forEach((el, k) => el.classList.toggle('on', k === i));
   const dg = document.getElementById('dots');
   if (dg) [].forEach.call(dg.children, (el, k) => el.classList.toggle('on', k === i));
   const pg = document.getElementById('pager'), pc = document.getElementById('pg-count');
   if (pc) pc.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(SITE.cams.length).padStart(2, '0');
   if (pg) pg.style.setProperty('--pg', ((i + 1) / SITE.cams.length * 100).toFixed(2) + '%');
+  const sp = document.getElementById('sprog');
+  if (sp) sp.style.width = ((i + 1) / SITE.cams.length * 100).toFixed(2) + '%';
   /* 章节色调：车在暗场里像棚拍，亮章回到白棚 —— 交替出现才有层次 */
   const dark = !!(SITE.cams[i] && SITE.cams[i].tone);
   document.body.classList.toggle('tone-dark', dark);
@@ -14100,8 +14214,15 @@ function initSite(){
   if (ts) ts.addEventListener('click', toSite);
 
   /* 点空白处直接翻到下一页 —— 但按钮/圆点/热区/信息卡这些交互元素要放过 */
+  document.querySelectorAll('#ch-hero .hpk').forEach((b) => {
+    b.addEventListener('click', (ev) => {
+      ev.preventDefault(); ev.stopPropagation();
+      if (b.dataset.hero === 'work'){ const w = document.getElementById('to-work'); if (w) w.click(); }
+      else gotoChapter(1);
+    });
+  });
   let lastNav = 0;
-  const INTERACTIVE = 'button,a,input,label,select,textarea,#pager,#snav,.lang,#hot,#hot-tip,#to-work,#cta-work,#to-site,#gate,#card,#sw,#decal,#solve,.gbox,#guide,#wins,#racebox,#drvbox,#techbox,#ch-gallery .gal,#lbox,#toc,#about';
+  const INTERACTIVE = 'button,a,input,label,select,textarea,#pager,#snav,.lang,#hot,#hot-tip,#to-work,#cta-work,#to-site,#gate,#card,#sw,#decal,#solve,.gbox,#guide,#wins,#racebox,#drvbox,#techbox,#ch-gallery .gal,#lbox,#toc,#about,#ch-hero .hpks';
   document.addEventListener('click', (e) => {
     if (!SITE.on) return;
     if (!document.body.classList.contains('mode-site')) return;
@@ -14134,7 +14255,51 @@ function initSite(){
   }, true);
 })();
 
-main();
+/* ===== §B1：没有 WebGL 时不要把人挡在门外，也不要把堆栈甩给用户 ===== */
+function webglReady(){
+  try {
+    const cv = document.createElement('canvas');
+    const gl = cv.getContext('webgl2') || cv.getContext('webgl') || cv.getContext('experimental-webgl');
+    return !!gl;
+  } catch (_){ return false; }
+}
+function bootFail(kind){
+  const gate = document.getElementById('gate');
+  if (!gate) return;
+  gate.classList.add('fail');
+  const sub = gate.querySelector('.gsub');
+  if (sub){
+    sub.textContent = kind === 'webgl'
+      ? '这台设备没能启用 WebGL，3D 视图暂时打不开'
+      : '3D 视图初始化失败，其余内容不受影响';
+  }
+  const gw = gate.querySelector('.gw');
+  if (gw && !gw.querySelector('.gfix')){
+    const box = document.createElement('div');
+    box.className = 'gfix';
+    box.innerHTML =
+      '<p>页面本身可以正常浏览，但赛车模型与流动视图需要支持 WebGL 的浏览器：' +
+      '建议用较新的 Chrome / Edge / Safari，并确认没有关闭“硬件加速”。</p>' +
+      '<p class="en">This page needs WebGL for the 3D view. Try a recent Chrome, Edge or Safari ' +
+      'with hardware acceleration enabled.</p>' +
+      '<div class="gbts"><button type="button" id="gf-retry">重新加载 / Reload</button>' +
+      '<button type="button" id="gf-shot">看一张静态图 / Static preview</button></div>';
+    gw.appendChild(box);
+    const r = document.getElementById('gf-retry');
+    if (r) r.addEventListener('click', () => location.reload());
+    const s = document.getElementById('gf-shot');
+    if (s) s.addEventListener('click', () => window.open('img/og.jpg', '_blank'));
+  }
+  document.body.classList.add('no-3d');
+  console.error('[boot] 3D unavailable:', kind);
+}
+
+if (!webglReady()){
+  bootFail('webgl');
+} else {
+  try { main(); }
+  catch (err){ console.error(err); bootFail('init'); }
+}
 initSite();
 renderWins();
 renderGallery();
